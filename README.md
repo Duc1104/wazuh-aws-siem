@@ -34,6 +34,13 @@ Lab triển khai hệ thống SIEM (Security Information and Event Management) t
 │   ├── data-flow.png
 │   ├── incident-response-flowchart.png
 │   └── incident-response-flowchart.drawio
+├── screenshots/                   # Ảnh minh chứng kết quả kiểm thử
+│   ├── TC01-*.png                 # SSH Brute-force
+│   ├── TC02-*.png                 # Port Scan
+│   ├── TC03-*.png                 # Web Scanning / SQL Injection
+│   ├── TC08-*.png                 # AWS Root Login
+│   ├── TC09-*.png                 # IAM Privilege Escalation
+│   └── ...
 └── README.md
 ```
 
@@ -94,6 +101,82 @@ Cấu hình trong `/var/ossec/etc/ossec.conf` trên Wazuh Server để thu thậ
 - **CloudTrail** → S3 Bucket
 - **GuardDuty** → S3 Bucket  
 - **VPC Flow Logs** → S3 Bucket
+
+## Kết quả kiểm thử
+
+### Wazuh Security Dashboard
+
+![Wazuh Security Event Dashboard](screenshots/wazuh-security-dashboard.png)
+
+### TC-01: Phát hiện Brute-force SSH
+
+Mô phỏng tấn công brute-force SSH bằng Hydra từ máy Attacker → Victim. Wazuh kích hoạt Rule 100001 (level 8).
+
+| | |
+|---|---|
+| ![Hydra brute-force](screenshots/TC01-ssh-bruteforce-hydra.png) | ![Wazuh alerts](screenshots/TC01-wazuh-alerts.png) |
+
+<details>
+<summary>Chi tiết cảnh báo</summary>
+
+![Alert details](screenshots/TC01-alert-details.png)
+</details>
+
+### TC-02: Phát hiện quét cổng (Port Scan)
+
+Sử dụng Nmap quét cổng, UFW ghi nhận và Wazuh kích hoạt Rule 100010 — MITRE T1595.001.
+
+| | |
+|---|---|
+| ![Port scan alerts](screenshots/TC02-portscan-alerts.png) | ![Port scan details](screenshots/TC02-portscan-details.png) |
+
+### TC-03: Phát hiện Web Scanning & SQL Injection
+
+Quét web bằng sqlmap và tấn công SQL Injection bằng curl. Wazuh kích hoạt Rule 100021 (web scanner) và 100023 (SQLi payload).
+
+| | |
+|---|---|
+| ![sqlmap scan](screenshots/TC03-sqlmap-scan.png) | ![Web & SQLi alerts](screenshots/TC03-web-sqli-alerts.png) |
+
+<details>
+<summary>Chi tiết tấn công SQL Injection</summary>
+
+| | |
+|---|---|
+| ![curl SQLi](screenshots/TC03-sqli-curl-attack.png) | ![SQLi detection](screenshots/TC03-sqli-detection.png) |
+</details>
+
+### TC-08: Phát hiện đăng nhập Root trên AWS
+
+Đăng nhập AWS Console bằng tài khoản Root → CloudTrail ghi log → Wazuh kích hoạt Rule 100205 (level 15) — MITRE T1078.004.
+
+| | |
+|---|---|
+| ![CloudTrail events](screenshots/TC08-cloudtrail-events.png) | ![Root login alert](screenshots/TC08-root-login-alert.png) |
+
+<details>
+<summary>Chi tiết cảnh báo</summary>
+
+![Root login details](screenshots/TC08-root-login-details.png)
+</details>
+
+### TC-09: Phát hiện leo thang đặc quyền IAM
+
+Gán AdministratorAccess cho IAM user bằng AWS CLI → Wazuh kích hoạt Rule 100207 (level 15) — MITRE T1098.001.
+
+| | |
+|---|---|
+| ![IAM attack](screenshots/TC09-iam-attack-command.png) | ![Admin policy alert](screenshots/TC09-admin-policy-alert.png) |
+
+<details>
+<summary>Chi tiết MITRE ATT&CK mapping</summary>
+
+![MITRE mapping](screenshots/TC09-mitre-mapping-details.png)
+</details>
+
+### Tổng hợp kết quả
+
+![Bảng kết quả kiểm thử](screenshots/test-results-summary.png)
 
 ## Công nghệ sử dụng
 
