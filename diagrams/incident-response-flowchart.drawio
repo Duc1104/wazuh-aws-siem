@@ -1,0 +1,103 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Trang-1" id="7i9CnvMdI9I_rP8Mz2Cs">
+    <mxGraphModel dx="2694" dy="933" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" background="none" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-11" edge="1" parent="1" source="DvLiM8XaIfnN0ngdBuNv-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="DvLiM8XaIfnN0ngdBuNv-3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Sự Kiện xảy ra&lt;div&gt;(Nhật ký máy chủ/API)&amp;nbsp;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="150" x="285" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-12" edge="1" parent="1" source="DvLiM8XaIfnN0ngdBuNv-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="DvLiM8XaIfnN0ngdBuNv-4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Thu thập&lt;div&gt;(Wazuh agent đẩy log&lt;/div&gt;&lt;div&gt;và&amp;nbsp;Wazuh AWS Module kéo log từ s3 về)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="280" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-13" edge="1" parent="1" source="DvLiM8XaIfnN0ngdBuNv-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="DvLiM8XaIfnN0ngdBuNv-5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Xử lí sơ bộ&amp;nbsp;&lt;div&gt;(chuẩn hóa thành JSON)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="160" x="280" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-14" edge="1" parent="1" source="DvLiM8XaIfnN0ngdBuNv-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;startArrow=none;startFill=0;" target="DvLiM8XaIfnN0ngdBuNv-9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-16" edge="1" parent="1" source="DvLiM8XaIfnN0ngdBuNv-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="DvLiM8XaIfnN0ngdBuNv-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-5" parent="1" style="shape=rhombus;html=1;dashed=0;whiteSpace=wrap;perimeter=rhombusPerimeter;" value="Quy tắc khớp ?" vertex="1">
+          <mxGeometry height="80" width="135" x="292.5" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-27" edge="1" parent="1" source="DvLiM8XaIfnN0ngdBuNv-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="DvLiM8XaIfnN0ngdBuNv-20" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Hiển thị cảnh báo trên Dashboard&lt;div&gt;và gửi thông báo tức thì (mail, telegram, ...)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="150" x="70" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-25" edge="1" parent="1" source="DvLiM8XaIfnN0ngdBuNv-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="DvLiM8XaIfnN0ngdBuNv-19" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Tạo cảnh báo: Ghi tệp alerts.json và chuyển tiếp dữ liệu đến Wazuh Indexer" vertex="1">
+          <mxGeometry height="60" width="160" x="280" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-15" edge="1" parent="1" source="DvLiM8XaIfnN0ngdBuNv-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="DvLiM8XaIfnN0ngdBuNv-10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-9" parent="1" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;" value="Lưu trữ log thô&amp;nbsp;" vertex="1">
+          <mxGeometry height="70" width="120" x="490" y="605" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="kết thúc nhánh" vertex="1">
+          <mxGeometry height="50" width="120" x="640" y="615" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="False" vertex="1">
+          <mxGeometry height="30" width="60" x="427.5" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="True" vertex="1">
+          <mxGeometry height="30" width="60" x="354" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-24" edge="1" parent="1" source="DvLiM8XaIfnN0ngdBuNv-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="DvLiM8XaIfnN0ngdBuNv-21" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-26" edge="1" parent="1" source="DvLiM8XaIfnN0ngdBuNv-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="DvLiM8XaIfnN0ngdBuNv-6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-19" parent="1" style="shape=rhombus;html=1;dashed=0;whiteSpace=wrap;perimeter=rhombusPerimeter;" value="Level &amp;gt;= 7 ?" vertex="1">
+          <mxGeometry height="80" width="135" x="292.5" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-29" edge="1" parent="1" source="DvLiM8XaIfnN0ngdBuNv-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="DvLiM8XaIfnN0ngdBuNv-28" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-20" parent="1" style="verticalLabelPosition=middle;verticalAlign=middle;html=1;shape=trapezoid;perimeter=trapezoidPerimeter;whiteSpace=wrap;size=0.23;arcSize=10;flipV=1;labelPosition=center;align=center;legacyAnchorPoints=0;" value="&lt;div style=&quot;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Phân tích&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;&quot;&gt;( Chuyên viên phân tích nhận định sự kiện đúng/sai)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="140" x="-110" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-23" edge="1" parent="1" source="DvLiM8XaIfnN0ngdBuNv-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="DvLiM8XaIfnN0ngdBuNv-22" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Hiển thị cảnh báo trên Dashboard" vertex="1">
+          <mxGeometry height="60" width="150" x="285" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-22" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Kết thúc nhánh" vertex="1">
+          <mxGeometry height="60" width="120" x="300" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-31" edge="1" parent="1" source="DvLiM8XaIfnN0ngdBuNv-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="DvLiM8XaIfnN0ngdBuNv-30" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="Thực hiện ngăn chặn (Chủ dộng hoặc thủ công)" vertex="1">
+          <mxGeometry height="60" width="170" x="-125" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-30" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="Kết luận, lưu báo cáo và kết thúc xử lý sự cố" vertex="1">
+          <mxGeometry height="60" width="150" x="-115" y="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-32" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="True" vertex="1">
+          <mxGeometry height="30" width="60" x="230" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="DvLiM8XaIfnN0ngdBuNv-33" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="False" vertex="1">
+          <mxGeometry height="30" width="60" x="360" y="900" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

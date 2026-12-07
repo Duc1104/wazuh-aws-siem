@@ -1,0 +1,199 @@
+<!-- Wazuh Custom Local Rules for Security Monitoring Lab -->
+<!-- Author: Ha Van Duc - DTC225220012 - CNTT K21P -->
+<!-- Description: Custom detection rules for Wazuh SIEM on AWS -->
+
+<group name="lab_security,">
+
+  <!-- === RULE CHA: gom SSH fail events === -->
+  <rule id="100000" level="3">
+    <if_sid>5710,5716,5760</if_sid>
+    <description>LAB parent: SSH authentication failure</description>
+  </rule>
+
+  <!-- === TC-01: SSH BRUTE FORCE === -->
+  <rule id="100001" level="8" frequency="3" timeframe="60">
+    <if_matched_sid>100000</if_matched_sid>
+    <same_srcip />
+    <description>LAB TC-01 SUSPICIOUS SSH 3 that bai trong 60s</description>
+    <mitre><id>T1110.001</id></mitre>
+  </rule>
+
+  <rule id="100002" level="12" frequency="8" timeframe="60">
+    <if_matched_sid>100000</if_matched_sid>
+    <same_srcip />
+    <description>LAB TC-01 MALICIOUS SSH brute force 8 that bai trong 60s</description>
+    <mitre><id>T1110.001</id></mitre>
+  </rule>
+
+  <rule id="100003" level="14" frequency="2" timeframe="120">
+    <if_matched_sid>100002</if_matched_sid>
+    <if_sid>5715</if_sid>
+    <same_srcip />
+    <description>LAB TC-01 CRITICAL SSH brute force thanh cong</description>
+    <mitre><id>T1110.001</id></mitre>
+  </rule>
+
+  <!-- === RULE CHA: gom port scan events === -->
+  <rule id="100009" level="3">
+    <if_sid>40101,40102,40111</if_sid>
+    <description>LAB parent: Port scan event</description>
+  </rule>
+
+  <!-- === TC-02: PORT SCAN === -->
+  <rule id="100010" level="6">
+    <if_matched_sid>100009</if_matched_sid>
+    <description>LAB TC-02 SUSPICIOUS Port scan don le</description>
+    <mitre><id>T1595.001</id></mitre>
+  </rule>
+
+  <rule id="100011" level="10" frequency="3" timeframe="30">
+    <if_matched_sid>100009</if_matched_sid>
+    <same_srcip />
+    <description>LAB TC-02 MALICIOUS Port scan lien tuc 3 events trong 30s</description>
+    <mitre><id>T1595.001</id></mitre>
+  </rule>
+
+  <rule id="100012" level="12">
+    <if_sid>40111</if_sid>
+    <match>UDP</match>
+    <description>LAB TC-02 MALICIOUS UDP port scan</description>
+    <mitre><id>T1595.001</id></mitre>
+  </rule>
+
+  <!-- === TC-03: WEB ATTACK === -->
+  <rule id="100020" level="6">
+    <if_sid>31100,31101,31108</if_sid>
+    <url type="pcre2">\.env|\.git|\.htaccess|phpinfo|\.aws</url>
+    <description>LAB TC-03 SUSPICIOUS URL nhay cam</description>
+    <mitre><id>T1190</id></mitre>
+  </rule>
+
+  <rule id="100021" level="10">
+    <if_sid>31100,31101,31108</if_sid>
+    <match type="pcre2">Nikto|nikto|sqlmap|gobuster|wfuzz|ffuf</match>
+    <description>LAB TC-03 MALICIOUS Web scanner trong User-Agent</description>
+    <mitre><id>T1595.002</id></mitre>
+  </rule>
+
+  <rule id="100022" level="12" frequency="5" timeframe="10">
+    <if_matched_sid>100020</if_matched_sid>
+    <same_srcip />
+    <description>LAB TC-03 MALICIOUS Web scan lien tuc 5 req trong 10s</description>
+    <mitre><id>T1595.002</id></mitre>
+  </rule>
+
+  <rule id="100023" level="12">
+    <if_sid>31100,31101,31108</if_sid>
+    <url type="pcre2">UNION|SELECT|SLEEP|BENCHMARK|xp_cmdshell</url>
+    <description>LAB TC-03b MALICIOUS SQL injection payload</description>
+    <mitre><id>T1190</id></mitre>
+  </rule>
+
+  <rule id="100024" level="14" frequency="3" timeframe="30">
+    <if_matched_sid>100023</if_matched_sid>
+    <same_srcip />
+    <description>LAB TC-03b CRITICAL SQL injection lien tuc</description>
+    <mitre><id>T1190</id></mitre>
+  </rule>
+
+  <!-- === TC-04: FIM === -->
+  <rule id="100030" level="8">
+    <if_sid>554</if_sid>
+    <field name="file" type="pcre2">^/etc/</field>
+    <description>LAB TC-04 SUSPICIOUS File moi trong /etc</description>
+    <mitre><id>T1546</id></mitre>
+  </rule>
+
+  <rule id="100031" level="8">
+    <if_sid>550</if_sid>
+    <field name="changed_attributes">permission</field>
+    <field name="file" type="pcre2">^/etc/|^/usr/bin/|^/bin/</field>
+    <description>LAB TC-04 SUSPICIOUS Permission file thay doi</description>
+    <mitre><id>T1222</id></mitre>
+  </rule>
+
+  <rule id="100032" level="12">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">/etc/passwd|/etc/shadow|/etc/sudoers|/etc/crontab</field>
+    <description>LAB TC-04 MALICIOUS File he thong quan trong bi chinh sua</description>
+    <mitre><id>T1565.001</id></mitre>
+  </rule>
+
+  <rule id="100033" level="14">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">/usr/bin/|/usr/sbin/|/bin/|/sbin/</field>
+    <description>LAB TC-04 CRITICAL Binary he thong bi thay the</description>
+    <mitre><id>T1574</id></mitre>
+  </rule>
+
+  <!-- === RULE CHA: gom sudo fail events === -->
+  <rule id="100039" level="3">
+    <if_sid>5401,5402</if_sid>
+    <description>LAB parent: Sudo failure event</description>
+  </rule>
+
+  <!-- === TC-05: SUDO ESCALATION === -->
+  <rule id="100040" level="5">
+    <if_matched_sid>100039</if_matched_sid>
+    <description>LAB TC-05 SUSPICIOUS Sudo that bai</description>
+    <mitre><id>T1548.003</id></mitre>
+  </rule>
+
+  <rule id="100041" level="10" frequency="3" timeframe="120">
+    <if_matched_sid>100039</if_matched_sid>
+    <same_srcuser />
+    <description>LAB TC-05 MALICIOUS Nhieu sudo that bai cung user</description>
+    <mitre><id>T1548.003</id></mitre>
+  </rule>
+
+  <rule id="100042" level="12">
+    <if_sid>5402</if_sid>
+    <match type="pcre2">sudo.*bash|sudo.*su|sudo.*passwd|sudo.*python|sudo.*perl</match>
+    <description>LAB TC-05 MALICIOUS Sudo chay lenh nguy hiem</description>
+    <mitre><id>T1548.003</id></mitre>
+  </rule>
+
+  <rule id="100043" level="14" frequency="2" timeframe="300">
+    <if_matched_sid>100041</if_matched_sid>
+    <if_sid>5501</if_sid>
+    <description>LAB TC-05 CRITICAL Chuyen user sau nhieu sudo fail</description>
+    <mitre><id>T1548.003</id></mitre>
+  </rule>
+
+  <!-- === TC-06: REVERSE SHELL === -->
+  <rule id="100050" level="8">
+    <if_sid>80792</if_sid>
+    <match type="pcre2">python.*socket|python.*connect|perl.*socket</match>
+    <description>LAB TC-06 SUSPICIOUS Script tao ket noi TCP</description>
+    <mitre><id>T1059</id></mitre>
+  </rule>
+
+  <rule id="100051" level="14">
+    <if_sid>80792</if_sid>
+    <match type="pcre2">bash\s+-i|/dev/tcp|/dev/udp|nc\s+-e|mkfifo</match>
+    <description>LAB TC-06 CRITICAL Reverse shell phat hien</description>
+    <mitre><id>T1059.004</id></mitre>
+  </rule>
+
+  <!-- === TC-07: LOG TAMPERING === -->
+  <rule id="100060" level="8">
+    <if_sid>550</if_sid>
+    <field name="file" type="pcre2">/var/log/auth\.log|/var/log/syslog|/var/log/apache2/access\.log</field>
+    <description>LAB TC-07 SUSPICIOUS Log file bi chinh sua</description>
+    <mitre><id>T1070.002</id></mitre>
+  </rule>
+
+  <rule id="100061" level="12">
+    <if_sid>553</if_sid>
+    <field name="file" type="pcre2">/var/log/</field>
+    <description>LAB TC-07 MALICIOUS Log file bi XOA</description>
+    <mitre><id>T1070.002</id></mitre>
+  </rule>
+
+  <rule id="100062" level="14" frequency="3" timeframe="60">
+    <if_matched_sid>100061</if_matched_sid>
+    <description>LAB TC-07 CRITICAL Nhieu log bi xoa lien tiep</description>
+    <mitre><id>T1070.002</id></mitre>
+  </rule>
+
+</group>

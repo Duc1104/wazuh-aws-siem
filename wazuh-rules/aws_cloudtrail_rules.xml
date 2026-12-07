@@ -1,0 +1,84 @@
+<!-- Wazuh Custom AWS CloudTrail Rules for Security Monitoring Lab -->
+<!-- Author: Ha Van Duc - DTC225220012 - CNTT K21P -->
+<!-- Description: Custom rules for AWS CloudTrail log analysis -->
+
+<group name="aws,cloudtrail,lab_security,">
+
+  <!-- === Base CloudTrail events === -->
+  <rule id="100200" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="aws.source">cloudtrail</field>
+    <description>AWS CloudTrail event</description>
+  </rule>
+
+  <rule id="100201" level="10">
+    <if_sid>100200</if_sid>
+    <field name="aws.errorCode">\.+</field>
+    <description>AWS CloudTrail: API call failed - $(aws.errorCode)</description>
+  </rule>
+
+  <rule id="100202" level="12">
+    <if_sid>100200</if_sid>
+    <field name="aws.eventName">^DeleteTrail$|^StopLogging$|^UpdateTrail$</field>
+    <description>AWS CloudTrail: Tampering with CloudTrail - $(aws.eventName)</description>
+  </rule>
+
+  <rule id="100203" level="10">
+    <if_sid>100200</if_sid>
+    <field name="aws.eventName">^CreateUser$|^DeleteUser$|^AttachUserPolicy$</field>
+    <description>AWS CloudTrail: IAM user modification - $(aws.eventName)</description>
+  </rule>
+
+  <rule id="100204" level="10">
+    <if_sid>100200</if_sid>
+    <field name="aws.eventName">^ConsoleLogin$</field>
+    <field name="aws.responseElements.ConsoleLogin">Failure</field>
+    <description>AWS CloudTrail: Failed console login</description>
+  </rule>
+
+  <!-- === TC-08: Root Account Login === -->
+  <rule id="100015" level="15">
+    <if_sid>80202</if_sid>
+    <field name="aws.userIdentity.type">Root</field>
+    <description>LAB TC-08: AWS Root account login via CloudTrail</description>
+    <mitre><id>T1078.004</id></mitre>
+  </rule>
+
+  <!-- === TC-09: IAM Privilege Escalation === -->
+  <rule id="100016" level="12">
+    <if_sid>80202</if_sid>
+    <field name="aws.eventName">^CreateUser$</field>
+    <description>LAB TC-09a: New IAM user created</description>
+    <mitre><id>T1098.001</id></mitre>
+  </rule>
+
+  <rule id="100017" level="15">
+    <if_sid>80202</if_sid>
+    <field name="aws.eventName">^AttachUserPolicy$|^AttachRolePolicy$</field>
+    <field name="aws.requestParameters.policyArn">AdministratorAccess|PowerUserAccess</field>
+    <description>LAB TC-09b: CRITICAL - Admin policy attached</description>
+    <mitre><id>T1098.001</id></mitre>
+  </rule>
+
+  <rule id="100018" level="13">
+    <if_sid>80202</if_sid>
+    <field name="aws.eventName">^CreateAccessKey$</field>
+    <description>LAB TC-09c: New IAM access key created</description>
+    <mitre><id>T1098.001</id></mitre>
+  </rule>
+
+  <rule id="100013" level="13">
+    <if_sid>80202</if_sid>
+    <field name="aws.eventName">^DeleteUserPolicy$|^DetachUserPolicy$|^DeleteGroupPolicy$</field>
+    <description>LAB TC-09d: IAM policy deleted/detached</description>
+    <mitre><id>T1070</id></mitre>
+  </rule>
+
+  <rule id="100014" level="14">
+    <if_sid>80202</if_sid>
+    <field name="aws.eventName">^DeactivateMFADevice$|^DeleteVirtualMFADevice$</field>
+    <description>LAB TC-09e: MFA disabled</description>
+    <mitre><id>T1556</id></mitre>
+  </rule>
+
+</group>
