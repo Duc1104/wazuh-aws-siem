@@ -187,6 +187,3 @@ Gán AdministratorAccess cho IAM user bằng AWS CLI → Wazuh kích hoạt Rule
 - **AWS VPC Flow Logs** — Network traffic logging
 - **Amazon S3** — Log storage
 
-## Tác giả
-
-**Hà Văn Đức** — Sinh viên ngành An toàn Thông tin, Trường ĐH CNTT&TT Thái Nguyên (ICTU)
